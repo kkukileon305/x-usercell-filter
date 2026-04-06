@@ -1,0 +1,143 @@
+/* Floating Button Styles */
+#x-filter-floating-button {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  width: 50px;
+  height: 50px;
+  background-color: #1d9bf0; /* X Brand Blue */
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(29, 155, 240, 0.4);
+  cursor: pointer;
+  z-index: 10000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.2s;
+}
+
+#x-filter-floating-button:hover {
+  transform: scale(1.1);
+  background-color: #1a8cd8;
+}
+
+#x-filter-floating-button svg {
+  color: #ffffff;
+}
+
+/* Popup Styles */
+#x-filter-popup {
+  position: fixed;
+  top: 84px;
+  right: 24px;
+  width: 280px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  z-index: 10000;
+  padding: 20px;
+  display: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+/* X Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  #x-filter-popup {
+    background: rgba(21, 32, 43, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #e7e9ea;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+}
+
+/* Additional dark mode adjustment if user forces dim/lights out on X regardless of system preference */
+body[style*="background-color: rgb(0, 0, 0)"] #x-filter-popup,
+body[style*="background-color: rgb(21, 32, 43)"] #x-filter-popup {
+  background: rgba(0, 0, 0, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e7e9ea;
+}
+body[style*="background-color: rgb(21, 32, 43)"] #x-filter-popup {
+  background: rgba(21, 32, 43, 0.85);
+}
+
+#x-filter-popup.show {
+  display: block;
+  animation: xFilterFadeIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1);
+}
+
+@keyframes xFilterFadeIn {
+  from { opacity: 0; transform: translateY(-15px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+#x-filter-popup h3 {
+  margin: 0 0 16px 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.x-filter-option {
+  display: flex;
+  align-items: center;
+  margin-bottom: 14px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1.4;
+  transition: opacity 0.2s;
+}
+
+.x-filter-option:hover {
+  opacity: 0.8;
+}
+
+.x-filter-option:last-child {
+  margin-bottom: 4px;
+}
+
+.x-filter-option input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #536471;
+  border-radius: 6px;
+  margin-right: 12px;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  flex-shrink: 0;
+  background-color: transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  .x-filter-option input[type="checkbox"] {
+    border-color: #8b98a5;
+  }
+}
+
+.x-filter-option input[type="checkbox"]:checked {
+  background-color: #1d9bf0;
+  border-color: #1d9bf0;
+}
+
+.x-filter-option input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 6px;
+  width: 4px;
+  height: 8px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.x-filter-label {
+  user-select: none;
+}
